@@ -3,7 +3,7 @@ import {
   DataTypes,
   InferAttributes,
   InferCreationAttributes,
-  CreationOptional
+  CreationOptional,
 } from 'sequelize';
 
 import db from '.';
@@ -31,4 +31,4 @@ SequelizeTeams.init({
   modelName: 'teams',
   timestamps: false,
   underscored: true,
-})
+});
