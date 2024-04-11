@@ -7,7 +7,7 @@ const userController = new UserController();
 const router = Router();
 
 router.post(
-  '/login',
+  '/',
   (req: Request, res: Response, next: NextFunction) => Validations.validateLogin(req, res, next),
   (req: Request, res: Response) => userController.login(req, res),
 );
