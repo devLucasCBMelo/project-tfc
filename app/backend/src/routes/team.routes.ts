@@ -6,6 +6,7 @@ const teamController = new TeamController();
 
 const router = Router();
 
+router.get('/:id', (req: Request, res: Response) => teamController.getTeamById(req, res));
 router.get('/', (req: Request, res: Response) => teamController.getAllTeams(req, res));
 
 export default router;
