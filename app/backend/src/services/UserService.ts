@@ -13,13 +13,13 @@ export default class UserService {
     const token = jwtUtil.createToken({ email, password });
 
     if (!userExists) {
-      return { status: 'NOT_FOUND', data: { message: 'User not found' } };
+      return { status: 'UNAUTHORIZED', data: { message: 'Invalid email or password' } };
     }
 
     const passwordIsChecked = UserService.checkPassword(password, userExists.password);
 
     if (!passwordIsChecked) {
-      return { status: 'UNAUTHORIZED', data: { message: 'Invalid password' } };
+      return { status: 'UNAUTHORIZED', data: { message: 'Invalid email or password' } };
     }
 
     return { status: 'SUCCESSFUL', data: { token } };
