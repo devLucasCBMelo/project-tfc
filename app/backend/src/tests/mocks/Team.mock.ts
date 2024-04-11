@@ -1,14 +1,11 @@
-const teams = [
-  {
-    id: 1,
-    teamName: 'Vasco',
-  },
-  {
-    id: 2,
-    teamName: 'Flamengo',
-  },
-];
+const team =   {
+  id: 1,
+  teamName: 'Vasco',
+}
+
+const teams = [team];
 
 export {
+  team,
   teams,
 }

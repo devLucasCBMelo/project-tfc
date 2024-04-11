@@ -8,7 +8,7 @@ import { App } from '../app';
 
 import SequelizeTeams from '../database/models/SequelizeTeams';
 
-import { teams } from './mocks/Team.mock'
+import { teams, team } from './mocks/Team.mock'
 
 chai.use(chaiHttp);
 
@@ -23,6 +23,16 @@ describe('Teams Test', function() {
     const { status, body } = await chai.request(app).get('/teams');
 
     expect(status).to.equal(200);
+    
     expect(body).to.deep.equal(teams);
   });
+
+  it('should return a team by id', async function() {
+    sinon.stub(SequelizeTeams, 'findOne').resolves(team as any);
+
+    const { status, body } = await chai.request(app).get('/teams/1');
+    
+    expect(status).to.equal(200);
+    expect(body).to.deep.equal(team)
+  })
 });
