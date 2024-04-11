@@ -4,6 +4,10 @@ import router from './routes';
 
 import errorMiddleware from './middlewares/errorMiddleware';
 
+import UserModel from './models/UserModel';
+
+new UserModel().findAll();
+
 class App {
   public app: express.Express;
 
