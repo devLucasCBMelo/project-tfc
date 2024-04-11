@@ -4,11 +4,11 @@ import * as chai from 'chai';
 // @ts-ignore
 import chaiHttp = require('chai-http');
 
-import { App } from '../../app';
+import { App } from '../app';
 
-import SequelizeTeams from '../../database/models/SequelizeTeams';
+import SequelizeTeams from '../database/models/SequelizeTeams';
 
-import { teams } from '../mocks/Team.mock'
+import { teams } from './mocks/Team.mock'
 
 chai.use(chaiHttp);
 
