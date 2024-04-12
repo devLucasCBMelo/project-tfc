@@ -12,4 +12,16 @@ export default class MatchService {
 
     return { status: 'SUCCESSFUL', data: allMatches };
   }
+
+  public async getMatchesInProgress(): Promise<ServiceResponse<IMatch[]>> {
+    const allMatchesInProgress = await this.matchModel.getMatchesInProgress();
+
+    return { status: 'SUCCESSFUL', data: allMatchesInProgress };
+  }
+
+  public async getMatchesNotInProgress(): Promise<ServiceResponse<IMatch[]>> {
+    const allMatchesNotInProgress = await this.matchModel.getMatchesNotInProgress();
+
+    return { status: 'SUCCESSFUL', data: allMatchesNotInProgress };
+  }
 }

@@ -16,4 +16,28 @@ export default class MatchModel implements IMatchModel {
 
     return dbData;
   }
+
+  async getMatchesInProgress(): Promise<IMatch[]> {
+    const dbData = await this.model.findAll({
+      where: { inProgress: true },
+      include: [
+        { model: SequelizeTeams, as: 'homeTeam', attributes: ['teamName'] },
+        { model: SequelizeTeams, as: 'awayTeam', attributes: ['teamName'] },
+      ],
+    });
+
+    return dbData;
+  }
+
+  async getMatchesNotInProgress(): Promise<IMatch[]> {
+    const dbData = await this.model.findAll({
+      where: { inProgress: false },
+      include: [
+        { model: SequelizeTeams, as: 'homeTeam', attributes: ['teamName'] },
+        { model: SequelizeTeams, as: 'awayTeam', attributes: ['teamName'] },
+      ],
+    });
+
+    return dbData;
+  }
 }

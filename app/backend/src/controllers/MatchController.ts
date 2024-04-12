@@ -6,8 +6,20 @@ export default class MatchController {
     private matchService = new MatchService(),
   ) {}
 
-  public async getAllMatches(req: Request, res: Response) {
+  public async getAllMatches(_req: Request, res: Response) {
     const serviceResponse = await this.matchService.getAllMatches();
+
+    res.status(200).json(serviceResponse.data);
+  }
+
+  public async getMatchesInProgress(_req: Request, res: Response) {
+    const serviceResponse = await this.matchService.getMatchesInProgress();
+
+    res.status(200).json(serviceResponse.data);
+  }
+
+  public async getMatchesNotInProgress(_req: Request, res: Response) {
+    const serviceResponse = await this.matchService.getMatchesNotInProgress();
 
     res.status(200).json(serviceResponse.data);
   }
