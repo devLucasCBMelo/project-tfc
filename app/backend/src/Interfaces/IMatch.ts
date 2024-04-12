@@ -1,9 +1,4 @@
-interface HomeTeam {
-  homeTeam?: any,
-  awayTeam?: any,
-}
-
-export interface IMatch extends HomeTeam {
+export interface IMatch {
   id: number,
   homeTeamId: number,
   homeTeamGoals: number,

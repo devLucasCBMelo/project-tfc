@@ -13,29 +13,7 @@ export default class MatchModel implements IMatchModel {
         { model: SequelizeTeams, as: 'awayTeam', attributes: ['teamName'] },
       ],
     });
-    const filteredData = MatchModel.filterDB(dbData);
-    return filteredData;
-  }
 
-  public static filterDB(db: IMatch[]) {
-    const myArray = db.map((
-      {
-        id,
-        homeTeamId,
-        homeTeamGoals,
-        awayTeamId, awayTeamGoals, inProgress, homeTeam, awayTeam },
-    ) => (
-      { id,
-        homeTeamId,
-        homeTeamGoals,
-        awayTeamId,
-        awayTeamGoals,
-        inProgress,
-        homeTeam,
-        awayTeam,
-      }
-    ));
-
-    return myArray;
+    return dbData;
   }
 }
