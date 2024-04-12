@@ -44,4 +44,13 @@ export default class MatchModel implements IMatchModel {
   async finishInProgressMatch(id: number): Promise<void> {
     await this.model.update({ inProgress: false }, { where: { id } });
   }
+
+  async editGoalsMatch(id: number, homeTeamGoals: number, awayTeamGoals: number) {
+    await this.model.update({ homeTeamGoals, awayTeamGoals }, { where: { id } });
+
+    const dbData = await this
+      .model.findOne({ where: { id }, attributes: ['homeTeamGoals', 'awayTeamGoals'] });
+
+    return dbData;
+  }
 }

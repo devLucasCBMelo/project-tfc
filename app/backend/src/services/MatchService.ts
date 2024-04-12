@@ -30,4 +30,11 @@ export default class MatchService {
 
     return { status: 'SUCCESSFUL' };
   }
+
+  public async editGoasMatch(id: number, homeTeamGoals: number, awayTeamGoals: number) {
+    const editedMatch = await this
+      .matchModel.editGoalsMatch(Number(id), Number(homeTeamGoals), Number(awayTeamGoals));
+
+    return { status: 'SUCCESSFUL', data: editedMatch };
+  }
 }

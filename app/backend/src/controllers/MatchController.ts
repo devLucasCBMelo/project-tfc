@@ -30,4 +30,14 @@ export default class MatchController {
     await this.matchService.finishInProgressMatch(Number(id));
     res.status(200).json({ message: 'finished' });
   }
+
+  public async editGoasMatch(req: Request, res: Response) {
+    const { id } = req.params;
+    const { homeTeamGoals, awayTeamGoals } = req.body;
+
+    const serviceResponse = await this
+      .matchService.editGoasMatch(Number(id), homeTeamGoals, awayTeamGoals);
+
+    res.status(200).json(serviceResponse.data);
+  }
 }
