@@ -24,6 +24,7 @@ export default class Validations {
 
   static validateToken(req: Request, res: Response, next: NextFunction): Response | void {
     const { authorization: bearerToken } = req.headers;
+    console.log('entrou na validação');
 
     if (!bearerToken) {
       return res.status(401).json({ message: 'Token not found' });

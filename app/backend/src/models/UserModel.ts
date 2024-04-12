@@ -1,18 +1,9 @@
 import { IUser } from '../Interfaces/IUser';
 import SequelizeUsers from '../database/models/SequelizeUsers';
 import { IUserModel } from '../Interfaces/IUserModel';
-import { NewEntity } from '../Interfaces';
 
 export default class UserModel implements IUserModel {
   private model = SequelizeUsers;
-
-  async create(data: NewEntity<IUser>): Promise<IUser> {
-    const dbData = await this.model.create(data);
-
-    const { id, username, role, email, password }: IUser = dbData;
-
-    return { id, username, role, email, password };
-  }
 
   async findAll(): Promise<IUser[]> {
     const dbData = await this.model.findAll();
