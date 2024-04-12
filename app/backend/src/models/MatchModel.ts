@@ -8,16 +8,34 @@ export default class MatchModel implements IMatchModel {
 
   async findAll(): Promise<IMatch[]> {
     const dbData = await this.model.findAll({
-      include: [{
-        model: SequelizeTeams,
-        as: 'teams',
-        attributes: ['team_name'],
-      }],
+      include: [
+        { model: SequelizeTeams, as: 'homeTeam', attributes: ['teamName'] },
+        { model: SequelizeTeams, as: 'awayTeam', attributes: ['teamName'] },
+      ],
     });
+    const filteredData = MatchModel.filterDB(dbData);
+    return filteredData;
+  }
 
-    return dbData
-      .map(({ id, homeTeamId, homeTeamGoals, awayTeamId, awayTeamGoals, inProgress }) => (
-        { id, homeTeamId, homeTeamGoals, awayTeamId, awayTeamGoals, inProgress }
-      ));
+  public static filterDB(db: IMatch[]) {
+    const myArray = db.map((
+      {
+        id,
+        homeTeamId,
+        homeTeamGoals,
+        awayTeamId, awayTeamGoals, inProgress, homeTeam, awayTeam },
+    ) => (
+      { id,
+        homeTeamId,
+        homeTeamGoals,
+        awayTeamId,
+        awayTeamGoals,
+        inProgress,
+        homeTeam,
+        awayTeam,
+      }
+    ));
+
+    return myArray;
   }
 }
