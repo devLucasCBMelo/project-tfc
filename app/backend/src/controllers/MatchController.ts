@@ -23,4 +23,11 @@ export default class MatchController {
 
     res.status(200).json(serviceResponse.data);
   }
+
+  public async finishInProgressMatch(req: Request, res: Response) {
+    const { id } = req.params;
+
+    await this.matchService.finishInProgressMatch(Number(id));
+    res.status(200).json({ message: 'finished' });
+  }
 }

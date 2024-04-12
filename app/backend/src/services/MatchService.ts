@@ -24,4 +24,10 @@ export default class MatchService {
 
     return { status: 'SUCCESSFUL', data: allMatchesNotInProgress };
   }
+
+  public async finishInProgressMatch(id: number) {
+    this.matchModel.finishInProgressMatch(Number(id));
+
+    return { status: 'SUCCESSFUL' };
+  }
 }

@@ -1,9 +1,16 @@
-import { Request, Response, Router } from 'express';
+import { NextFunction, Request, Response, Router } from 'express';
 import MatchController from '../controllers/MatchController';
+import Validations from '../middlewares/login.middleware';
 
 const matchController = new MatchController();
 
 const router = Router();
+
+router.patch(
+  '/:id/finish',
+  (req: Request, res: Response, next: NextFunction) => Validations.validateToken(req, res, next),
+  (req: Request, res: Response) => matchController.finishInProgressMatch(req, res),
+);
 
 router.get('/', (req: Request, res: Response) => {
   if (!req.query.inProgress) {
