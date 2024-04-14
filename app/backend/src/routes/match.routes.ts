@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response, Router } from 'express';
+import MatchValidation from '../middlewares/match.middleware';
 import MatchController from '../controllers/MatchController';
 import Validations from '../middlewares/login.middleware';
 
@@ -31,6 +32,8 @@ router.get('/', (req: Request, res: Response) => {
 router.post(
   '/',
   (req: Request, res: Response, next: NextFunction) => Validations.validateToken(req, res, next),
+  (req: Request, res: Response, next: NextFunction) => MatchValidation
+    .validationMatchInfos(req, res, next),
   (req: Request, res: Response) => matchController.registerNewMatch(req, res),
 );
 
