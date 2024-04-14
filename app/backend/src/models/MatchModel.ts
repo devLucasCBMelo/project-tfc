@@ -53,4 +53,16 @@ export default class MatchModel implements IMatchModel {
 
     return dbData;
   }
+
+  async registerNewMatch(
+    homeTeamId: number,
+    awayTeamId: number,
+    homeTeamGoals: number,
+    awayTeamGoals: number,
+  ) {
+    const dbData = await this.model
+      .create({ homeTeamId, awayTeamId, homeTeamGoals, awayTeamGoals, inProgress: true });
+
+    return dbData;
+  }
 }

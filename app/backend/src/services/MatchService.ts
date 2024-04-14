@@ -37,4 +37,20 @@ export default class MatchService {
 
     return { status: 'SUCCESSFUL', data: editedMatch };
   }
+
+  public async registerNewMatch(
+    homeTeamId: number,
+    awayTeamId: number,
+    homeTeamGoals: number,
+    awayTeamGoals: number,
+  ): Promise<ServiceResponse<IMatch>> {
+    const newMatch = await this.matchModel.registerNewMatch(
+      Number(homeTeamId),
+      Number(awayTeamId),
+      Number(homeTeamGoals),
+      Number(awayTeamGoals),
+    );
+
+    return { status: 'SUCCESSFUL', data: newMatch };
+  }
 }

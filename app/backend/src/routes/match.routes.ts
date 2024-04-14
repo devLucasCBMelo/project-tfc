@@ -28,4 +28,10 @@ router.get('/', (req: Request, res: Response) => {
   return matchController.getMatchesNotInProgress(req, res);
 });
 
+router.post(
+  '/',
+  (req: Request, res: Response, next: NextFunction) => Validations.validateToken(req, res, next),
+  (req: Request, res: Response) => matchController.registerNewMatch(req, res),
+);
+
 export default router;

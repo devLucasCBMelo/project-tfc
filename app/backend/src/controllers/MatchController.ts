@@ -40,4 +40,13 @@ export default class MatchController {
 
     res.status(200).json(serviceResponse.data);
   }
+
+  public async registerNewMatch(req: Request, res: Response): Promise<Response> {
+    const { homeTeamId, awayTeamId, homeTeamGoals, awayTeamGoals } = req.body;
+
+    const serviceResponse = await this.matchService
+      .registerNewMatch(homeTeamId, awayTeamId, homeTeamGoals, awayTeamGoals);
+
+    return res.status(201).json(serviceResponse.data);
+  }
 }
