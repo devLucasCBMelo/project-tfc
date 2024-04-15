@@ -100,9 +100,29 @@ const newMatchMock = {
   "inProgress": true
 }
 
+const wrongNewMatchMock = {
+  "id": 1,
+  "homeTeamId": 16,
+  "homeTeamGoals": 2,
+  "awayTeamId": 16,
+  "awayTeamGoals": 2,
+  "inProgress": true
+}
+
+const wrongTeamIdNewMatchMock = {
+  "id": 1,
+  "homeTeamId": 999,
+  "homeTeamGoals": 2,
+  "awayTeamId": 880,
+  "awayTeamGoals": 2,
+  "inProgress": true
+}
+
 export {
   matchesMock,
   inProgressMatchesMock,
   notInProgressMatchesMock,
   newMatchMock,
+  wrongNewMatchMock,
+  wrongTeamIdNewMatchMock,
 }

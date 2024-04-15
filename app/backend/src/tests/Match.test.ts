@@ -8,7 +8,7 @@ import chaiHttp = require('chai-http');
 import { App } from '../app';
 
 import SequelizeMatches from '../database/models/SequelizeMatches';
-import { inProgressMatchesMock, matchesMock, newMatchMock, notInProgressMatchesMock } from './mocks/Match.mock';
+import { inProgressMatchesMock, matchesMock, newMatchMock, notInProgressMatchesMock, wrongNewMatchMock, wrongTeamIdNewMatchMock } from './mocks/Match.mock';
 import { bearedTokenMocked } from './mocks/User.mock';
 
 
@@ -59,5 +59,31 @@ describe('Match Test', function() {
 
     expect(status).to.equal(201);
     expect(body).to.deep.equal(newMatchMock)
-  })
+  });
+
+  it('Should not create a match with 2 equal teams', async function() {
+    sinon.stub(SequelizeMatches, 'create').resolves(wrongNewMatchMock as any);
+
+    const { status, body } = await chai
+    .request(app)
+    .post('/matches')
+    .set('Authorization', bearedTokenMocked)
+    .send({ homeTeamId: 16, awayTeamId: 16, homeTeamGoals: 2, awayTeamGoals: 2});
+
+    expect(status).to.equal(422);
+    expect(body).to.be.deep.equal({ message: 'It is not possible to create a match with two equal teams'})
+  });
+
+  it('Should not create a match if one of teams id no exists in database', async function() {
+    sinon.stub(SequelizeMatches, 'create').resolves(wrongTeamIdNewMatchMock as any);
+
+    const { status, body } = await chai
+    .request(app)
+    .post('/matches')
+    .set('Authorization', bearedTokenMocked)
+    .send({ homeTeamId: 999, awayTeamId: 880, homeTeamGoals: 2, awayTeamGoals: 2});
+
+    expect(status).to.equal(404);
+    expect(body).to.be.deep.equal({ message: 'There is no team with such id!'})
+  });
 })
