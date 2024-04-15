@@ -42,6 +42,8 @@ export default class MatchController {
   }
 
   public async registerNewMatch(req: Request, res: Response): Promise<Response> {
+    console.log('opa');
+
     const { homeTeamId, awayTeamId, homeTeamGoals, awayTeamGoals } = req.body;
 
     const serviceResponse = await this.matchService

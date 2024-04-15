@@ -23,9 +23,11 @@ router.get('/', (req: Request, res: Response) => {
   if (!req.query.inProgress) {
     return matchController.getAllMatches(req, res);
   }
+
   if (req.query.inProgress === 'true') {
     return matchController.getMatchesInProgress(req, res);
   }
+
   return matchController.getMatchesNotInProgress(req, res);
 });
 

@@ -17,6 +17,7 @@ const { app } = new App();
 const { expect } = chai;
 
 describe('Teams Test', function() {
+  beforeEach(function () {sinon.restore()});
   it('should return all teams', async function() {
     sinon.stub(SequelizeTeams, 'findAll').resolves(teams as any);
 
