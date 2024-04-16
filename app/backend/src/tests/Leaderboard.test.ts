@@ -9,6 +9,8 @@ import { App } from '../app';
 import SequelizeTeams from '../database/models/SequelizeTeams';
 import SequelizeMatches from '../database/models/SequelizeMatches';
 import { leaderboardOrdernedMock } from './mocks/Leaderboard.mock';
+import { allTeams, teams } from './mocks/Team.mock';
+import { matchesMock } from './mocks/Match.mock';
 
 chai.use(chaiHttp);
 
@@ -17,13 +19,15 @@ const { app } = new App;
 const { expect } = chai;
 
 describe('Leaderboard Test', function() {
+  
   beforeEach(function () {sinon.restore()});
 
   it('Should return the leaderboard', async function() {
-    sinon.stub(SequelizeMatches, 'findAll').resolves();
-    sinon.stub(SequelizeTeams, 'findAll').resolves();
+    
+    sinon.stub(SequelizeMatches, 'findAll').resolves(matchesMock as any);
+    sinon.stub(SequelizeTeams, 'findAll').resolves(allTeams as any);
 
-    const { status, body } = await chai.request(app).get('/leaderboard/home');
+    const { status, body } = await chai.request(app).get('/leaderboard');
 
     expect(status).to.equal(200);
     expect(body).to.deep.equal(leaderboardOrdernedMock);

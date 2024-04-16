@@ -140,7 +140,6 @@ export default class LeaderboardAwayModel {
   }
 
   static async orderArray(teamInfosArray: ITeamInfos[]) {
-    console.log(teamInfosArray);
     const orderedArray = teamInfosArray.sort((a: ITeamInfos, b : ITeamInfos) => {
       if (a.totalPoints !== b.totalPoints) {
         return b.totalPoints - a.totalPoints;
