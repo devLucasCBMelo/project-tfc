@@ -5,9 +5,11 @@ const router = Router();
 
 const leaderboardController = new LeaderboardController();
 
+router.get('/', (req: Request, res: Response) => leaderboardController.getLeaderboard(req, res));
+
 router.get(
-  '/',
-  (req: Request, res: Response) => leaderboardController.getLeaderboard(req, res),
+  '/home',
+  (req: Request, res: Response) => leaderboardController.getLeaderboardHome(req, res),
 );
 
 export default router;
