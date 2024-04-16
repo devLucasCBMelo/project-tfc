@@ -8,7 +8,7 @@ import chaiHttp = require('chai-http');
 import { App } from '../app';
 import SequelizeTeams from '../database/models/SequelizeTeams';
 import SequelizeMatches from '../database/models/SequelizeMatches';
-import { leaderboardHomeOrdernedMock, leaderboardOrdernedMock } from './mocks/Leaderboard.mock';
+import { leaderboardAwayOrdernedMock, leaderboardHomeOrdernedMock, leaderboardOrdernedMock } from './mocks/Leaderboard.mock';
 import { allTeams, teams } from './mocks/Team.mock';
 import { matchesMock } from './mocks/Match.mock';
 
@@ -40,5 +40,15 @@ describe('Leaderboard Test', function() {
 
     expect(status).to.equal(200);
     expect(body).to.deep.equal(leaderboardHomeOrdernedMock);
-  })
+  });
+
+  it('Shoud return the leaderboard away teams ordened', async function() {
+    sinon.stub(SequelizeMatches, 'findAll').resolves(matchesMock as any);
+    sinon.stub(SequelizeTeams, 'findAll').resolves(allTeams as any);
+
+    const { status, body } = await chai.request(app).get('/leaderboard/away');
+
+    expect(status).to.equal(200);
+    expect(body).to.deep.equal(leaderboardAwayOrdernedMock);
+  });
 });
