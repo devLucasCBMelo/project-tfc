@@ -14,7 +14,7 @@ router.get(
 
 router.get(
   '/away',
-  (req: Request, res: Response) => leaderboardController.getLeaderboardHome(req, res),
+  (req: Request, res: Response) => leaderboardController.getLeaderboardAway(req, res),
 );
 
 export default router;
