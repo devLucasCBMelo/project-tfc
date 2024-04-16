@@ -17,4 +17,10 @@ export default class LeaderboardController {
 
     return res.status(200).json(serviceResponse.data);
   }
+
+  public async getLeaderboardAway(req: Request, res: Response) {
+    const serviceResponse = await this.leaderboardService.getLeaderboardAway();
+
+    return res.status(200).json(serviceResponse.data);
+  }
 }
