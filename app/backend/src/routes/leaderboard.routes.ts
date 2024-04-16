@@ -6,7 +6,7 @@ const router = Router();
 const leaderboardController = new LeaderboardController();
 
 router.get(
-  '/home',
+  '/',
   (req: Request, res: Response) => leaderboardController.getLeaderboard(req, res),
 );
 
