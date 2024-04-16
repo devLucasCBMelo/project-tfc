@@ -5,7 +5,7 @@ export interface ITeamInfos {
   totalPoints: number,
   totalGames: number,
   totalVictories: number,
-  totalDrawls: number,
+  totalDraws: number,
   totalLosses: number,
   goalsFavor: number,
   goalsOwn: number,

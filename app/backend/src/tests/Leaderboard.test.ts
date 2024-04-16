@@ -1,0 +1,31 @@
+import * as sinon from 'sinon';
+
+import * as chai from 'chai';
+
+// @ts-ignore
+import chaiHttp = require('chai-http');
+
+import { App } from '../app';
+import SequelizeTeams from '../database/models/SequelizeTeams';
+import SequelizeMatches from '../database/models/SequelizeMatches';
+import { leaderboardOrdernedMock } from './mocks/Leaderboard.mock';
+
+chai.use(chaiHttp);
+
+const { app } = new App;
+
+const { expect } = chai;
+
+describe('Leaderboard Test', function() {
+  beforeEach(function () {sinon.restore()});
+
+  it('Should return the leaderboard', async function() {
+    sinon.stub(SequelizeMatches, 'findAll').resolves();
+    sinon.stub(SequelizeTeams, 'findAll').resolves();
+
+    const { status, body } = await chai.request(app).get('/leaderboard/home');
+
+    expect(status).to.equal(200);
+    expect(body).to.deep.equal(leaderboardOrdernedMock);
+  });
+});

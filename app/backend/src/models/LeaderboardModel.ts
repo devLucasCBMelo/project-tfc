@@ -5,11 +5,11 @@ import SequelizeMatches from '../database/models/SequelizeMatches';
 import SequelizeTeams from '../database/models/SequelizeTeams';
 
 export default class LeaderboardModel {
-  private model = SequelizeMatches;
+  private matchModel = SequelizeMatches;
   private teamModel = SequelizeTeams;
 
   public async getLeaderboard() {
-    const dbData = await this.model.findAll({
+    const dbData = await this.matchModel.findAll({
       where: { inProgress: false },
       include: [
         { model: SequelizeTeams, as: 'homeTeam', attributes: ['teamName'] },
@@ -69,8 +69,12 @@ export default class LeaderboardModel {
     let count = 0;
 
     dbMatches.forEach((match) => {
-      const { homeTeamId, homeTeamGoals, awayTeamGoals } = match;
+      const { homeTeamId, homeTeamGoals, awayTeamId, awayTeamGoals } = match;
       if (homeTeamId === id && homeTeamGoals === awayTeamGoals) {
+        count += 1;
+      }
+
+      if (awayTeamId === id && homeTeamGoals === awayTeamGoals) {
         count += 1;
       }
     });
@@ -161,10 +165,12 @@ export default class LeaderboardModel {
   static async orderArray(teamInfosArray: ITeamInfos[]) {
     console.log(teamInfosArray);
     const orderedArray = teamInfosArray.sort((a: ITeamInfos, b : ITeamInfos) => {
-      console.log('meu a é: ', a);
-
       if (a.totalPoints !== b.totalPoints) {
         return b.totalPoints - a.totalPoints;
+      }
+
+      if (a.totalVictories !== b.totalVictories) {
+        return b.totalVictories - a.totalVictories;
       }
 
       if (a.goalsBalance !== b.goalsBalance) {
@@ -185,7 +191,7 @@ export default class LeaderboardModel {
         totalPoints: await LeaderboardModel.totalPoints(teamName.id, dbMatches),
         totalGames: await LeaderboardModel.totalGames(teamName.id, dbMatches),
         totalVictories: await LeaderboardModel.totalVictories(teamName.id, dbMatches),
-        totalDrawls: await LeaderboardModel.totalDraws(teamName.id, dbMatches),
+        totalDraws: await LeaderboardModel.totalDraws(teamName.id, dbMatches),
         totalLosses: await LeaderboardModel.totalLosses(teamName.id, dbMatches),
         goalsFavor: await LeaderboardModel.goalsFavor(teamName.id, dbMatches),
         goalsOwn: await LeaderboardModel.goalsOwn(teamName.id, dbMatches),
