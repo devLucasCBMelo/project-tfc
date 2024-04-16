@@ -35,8 +35,48 @@ const leaderboardOrdernedMock = [
     "goalsBalance": -2,
     "efficiency": 0
   }
-]
+];
+
+const leaderboardHomeOrdernedMock = [
+  {
+    "name": "São Paulo",
+    "totalPoints": 4,
+    "totalGames": 2,
+    "totalVictories": 1,
+    "totalDraws": 1,
+    "totalLosses": 0,
+    "goalsFavor": 3,
+    "goalsOwn": 1,
+    "goalsBalance": 2,
+    "efficiency": 66.67
+  },
+  {
+    "name": "Grêmio",
+    "totalPoints": 0,
+    "totalGames": 0,
+    "totalVictories": 0,
+    "totalDraws": 0,
+    "totalLosses": 0,
+    "goalsFavor": 0,
+    "goalsOwn": 0,
+    "goalsBalance": 0,
+    "efficiency": null
+  },
+  {
+    "name": "Internacional",
+    "totalPoints": 0,
+    "totalGames": 0,
+    "totalVictories": 0,
+    "totalDraws": 0,
+    "totalLosses": 0,
+    "goalsFavor": 0,
+    "goalsOwn": 0,
+    "goalsBalance": 0,
+    "efficiency": null
+  },
+];
 
 export {
-  leaderboardOrdernedMock
+  leaderboardOrdernedMock,
+  leaderboardHomeOrdernedMock,
 }

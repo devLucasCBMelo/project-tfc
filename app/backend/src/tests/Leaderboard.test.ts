@@ -8,7 +8,7 @@ import chaiHttp = require('chai-http');
 import { App } from '../app';
 import SequelizeTeams from '../database/models/SequelizeTeams';
 import SequelizeMatches from '../database/models/SequelizeMatches';
-import { leaderboardOrdernedMock } from './mocks/Leaderboard.mock';
+import { leaderboardHomeOrdernedMock, leaderboardOrdernedMock } from './mocks/Leaderboard.mock';
 import { allTeams, teams } from './mocks/Team.mock';
 import { matchesMock } from './mocks/Match.mock';
 
@@ -22,8 +22,7 @@ describe('Leaderboard Test', function() {
   
   beforeEach(function () {sinon.restore()});
 
-  it('Should return the leaderboard', async function() {
-    
+  it('Should return the leaderboard ordened', async function() {
     sinon.stub(SequelizeMatches, 'findAll').resolves(matchesMock as any);
     sinon.stub(SequelizeTeams, 'findAll').resolves(allTeams as any);
 
@@ -32,4 +31,14 @@ describe('Leaderboard Test', function() {
     expect(status).to.equal(200);
     expect(body).to.deep.equal(leaderboardOrdernedMock);
   });
+
+  it('Shoud return the leaderboard home teams ordened', async function() {
+    sinon.stub(SequelizeMatches, 'findAll').resolves(matchesMock as any);
+    sinon.stub(SequelizeTeams, 'findAll').resolves(allTeams as any);
+
+    const { status, body } = await chai.request(app).get('/leaderboard/home');
+
+    expect(status).to.equal(200);
+    expect(body).to.deep.equal(leaderboardHomeOrdernedMock);
+  })
 });
